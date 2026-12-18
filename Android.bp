@@ -50,11 +50,24 @@ cc_binary {
     ],
 }
 
+cc_library_shared {
+    name: "sampleservice_client_jni",
+    srcs: ["client/src/main/cpp/SampleServiceClient.cpp"],
+    min_sdk_version: "30",
+    shared_libs: [
+        "libbinder_ndk",
+        "com.example.hardware.sampleservice-V1-ndk",
+    ],
+}
+
 android_app {
     name: "sampleservice_client",
     manifest: "client/src/main/AndroidManifest.xml",
-    srcs: ["client/src/main/**/*.kt"],
-    static_libs: ["com.example.hardware.sampleservice-V1-java"],
+    srcs: ["client/src/main/**/*.java"],
+    jni_libs: [
+        "sampleservice_client_jni",
+        "com.example.hardware.sampleservice-V1-ndk",
+    ],
     certificate: "platform",
     platform_apis: true,
     min_sdk_version: "30",

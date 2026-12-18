@@ -18,17 +18,6 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
-val aospRoot = file("../../../../../..")
-val sampleServiceAidlJar = file(
-    "$aospRoot/out/soong/.intermediates/hardware/sample_apex_service/" +
-        "com.example.hardware.sampleservice-V1-java/android_common/javac/" +
-        "com.example.hardware.sampleservice-V1-java.jar"
-)
-val frameworkJar = file(
-    "$aospRoot/out/soong/.intermediates/frameworks/base/framework/" +
-        "android_common/combined/framework.jar"
-)
-
 android {
     namespace = "com.example.hardware.sampleservice.client"
     compileSdk = 35
@@ -43,7 +32,7 @@ android {
 
     sourceSets {
         named("main") {
-            kotlin.directories.add("src/main")
+            java.srcDirs("src/main")
         }
     }
 
@@ -51,9 +40,4 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-}
-
-dependencies {
-    implementation(files(sampleServiceAidlJar))
-    compileOnly(files(frameworkJar))
 }
