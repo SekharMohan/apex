@@ -2,7 +2,7 @@
 
 A complete, production-ready reference implementation of an **Updatable Vendor APEX HAL** for Android 15 (Android Automotive / Platform).
 
-This repository demonstrates how to build, package, deploy, and upgrade an AIDL-based C++ Hardware Abstraction Layer (HAL) daemon inside a standalone, updatable APEX package (`.apex`), alongside a sample Kotlin client application.
+This repository demonstrates how to build, package, deploy, and upgrade an AIDL-based C++ Hardware Abstraction Layer (HAL) daemon inside a standalone, updatable APEX package (`.apex`). The sample client keeps its Android UI in a thin Java activity and performs Binder IPC through a C++ JNI library.
 
 ---
 
@@ -13,7 +13,8 @@ This repository demonstrates how to build, package, deploy, and upgrade an AIDL-
 * **Native C++ Daemon:** High-performance native service using `libbinder_ndk` (`vendor.example.hardware.sampleservice-service`).
 * **Bundled SELinux Policy:** Self-contained SELinux policies (`sepolicy/`) and file contexts packaged directly inside the APEX.
 * **VINTF Compatibility:** Complete VINTF manifest (`sample_service.xml`) and Framework Compatibility Matrix (`sample_service_fcm.xml`).
-* **Kotlin Client App:** Android activity (`sampleservice_client`) demonstrating AIDL IPC calls to the APEX daemon via `ServiceManager`.
+* **C++ Client Library:** JNI-backed native client (`sampleservice_client_jni`) performs AIDL Binder IPC with the APEX daemon.
+* **Android Client App:** A thin Java activity (`sampleservice_client`) provides the read/write demo UI while native C++ handles service calls.
 
 ---
 
@@ -21,7 +22,7 @@ This repository demonstrates how to build, package, deploy, and upgrade an AIDL-
 
 ```text
 .
-├── Android.bp                  # Soong build definitions for AIDL, C++ daemon, APEX, & App
+├── Android.bp                  # Soong build definitions for AIDL, C++ daemon/client, APEX, & App
 ├── apex_file_contexts          # SELinux file contexts inside the APEX
 ├── apex_manifest.json          # APEX package manifest (name & version)
 ├── sample_service.rc           # Init script for starting the daemon on boot
@@ -34,7 +35,8 @@ This repository demonstrates how to build, package, deploy, and upgrade an AIDL-
 │   └── ISampleService.aidl     # AIDL interface definition
 ├── aidl_api/                   # Frozen AIDL API signature dumps & hashes
 ├── sepolicy/                   # Embedded SELinux policy rules (*.te & service_contexts)
-└── client/                     # Kotlin Android Client Application
+├── client/src/main/cpp/        # C++ JNI client for AIDL Binder calls
+└── client/src/main/            # Java Android client UI
 ```
 
 ---
