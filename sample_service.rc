@@ -1,0 +1,4 @@
+service vendor.example.hardware.sampleservice-service /apex/com.example.hardware.sampleservice.apex/bin/hw/vendor.example.hardware.sampleservice-service
+    class hal
+    user system
+    group system

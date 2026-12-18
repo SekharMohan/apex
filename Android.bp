@@ -1,0 +1,107 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ */
+
+// 1. AIDL Interface Target
+aidl_interface {
+    name: "com.example.hardware.sampleservice",
+    srcs: ["com/example/hardware/sampleservice/*.aidl"],
+    vendor_available: true,
+    stability: "vintf",
+    owner: "example",
+    backend: {
+        ndk: {
+            apex_available: [
+                "//apex_available:platform",
+                "com.example.hardware.sampleservice.apex",
+            ],
+            min_sdk_version: "30",
+        },
+    },
+    frozen: true,
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+    ],
+
+}
+
+// 2. Native C++ Executable Target (uses libbinder_ndk exclusively)
+cc_binary {
+    name: "vendor.example.hardware.sampleservice-service",
+    relative_install_path: "hw",
+    installable: false,
+    vendor: true,
+    min_sdk_version: "30",
+    apex_available: [
+        "//apex_available:platform",
+        "com.example.hardware.sampleservice.apex",
+    ],
+    srcs: [
+        "SampleService.cpp",
+        "main.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "com.example.hardware.sampleservice-V1-ndk",
+    ],
+}
+
+android_app {
+    name: "sampleservice_client",
+    manifest: "client/src/main/AndroidManifest.xml",
+    srcs: ["client/src/main/**/*.kt"],
+    static_libs: ["com.example.hardware.sampleservice-V1-java"],
+    certificate: "platform",
+    platform_apis: true,
+    min_sdk_version: "30",
+}
+
+// 3. Prebuilt init.rc & VINTF Manifest
+prebuilt_etc {
+    name: "com.example.hardware.sampleservice.rc",
+    src: "sample_service.rc",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "com.example.hardware.sampleservice.xml",
+    src: "sample_service.xml",
+    sub_dir: "vintf",
+    installable: false,
+}
+
+vintf_compatibility_matrix {
+    name: "com.example.hardware.sampleservice.fcm.xml",
+    srcs: ["sample_service_fcm.xml"],
+}
+
+// 4. APEX Signing Key
+apex_key {
+    name: "com.example.hardware.sampleservice.key",
+    public_key: "com.example.hardware.sampleservice.avbpubkey",
+    private_key: "com.example.hardware.sampleservice.pem",
+}
+
+// 5. Updatable Vendor APEX Target
+apex {
+    name: "apex_sampleservice",
+    manifest: "apex_manifest.json",
+    file_contexts: "apex_file_contexts",
+    key: "com.example.hardware.sampleservice.key",
+    certificate: "platform",
+    updatable: true,
+    min_sdk_version: "30",
+    vendor: true,
+
+    binaries: [
+        "vendor.example.hardware.sampleservice-service",
+    ],
+    prebuilts: [
+        "com.example.hardware.sampleservice.rc",
+        "com.example.hardware.sampleservice.xml",
+    ],
+}

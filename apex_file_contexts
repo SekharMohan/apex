@@ -1,0 +1,3 @@
+(/.*)?                           u:object_r:vendor_file:s0
+/bin/hw/vendor\.example\.hardware\.sampleservice-service u:object_r:vendor_sampleservice_exec:s0
+/etc/vintf(/.*)?                 u:object_r:vendor_configs_file:s0

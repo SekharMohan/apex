@@ -1,0 +1,13 @@
+<!--
+     Copyright (C) 2026 The Android Open Source Project
+-->
+<compatibility-matrix version="1.0" type="framework">
+    <hal format="aidl" optional="true">
+        <name>com.example.hardware.sampleservice</name>
+        <version>1</version>
+        <interface>
+            <name>ISampleService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</compatibility-matrix>
